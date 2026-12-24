@@ -1,0 +1,26 @@
+{
+  "name": "rage-click",
+  "version": "1.0.0",
+  "description": "A Christmas card that does not want to be opened. Eight rooms of deliberately terrible 3D web design.",
+  "scripts": {
+    "dev": "vite --port 5178 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "type": "module",
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "@fontsource/caprasimo": "^5.3.1",
+    "@fontsource/courier-prime": "^5.3.1",
+    "gsap": "^3.15.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.5"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.12"
+  }
+}
