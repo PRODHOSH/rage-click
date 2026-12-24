@@ -3,7 +3,7 @@ import gsap from 'gsap'
 import { wait, burst, rand } from '../common.js'
 import { mat, mesh, prop } from '../assets.js'
 import { makeGift, makeElf } from '../actors.js'
-import { say, fail, sub, stats, addRage, tricked } from '../ui.js'
+import { say, fail, sub, stats, addRage, tricked, foot } from '../ui.js'
 import { sound } from '../audio.js'
 
 // title, body, [buttons]
@@ -57,7 +57,7 @@ export default {
       el.querySelector('b').textContent = t; el.querySelector('p').textContent = body
       btns.forEach((q) => { const e = document.createElement('button'); e.textContent = q; el.querySelector('footer').append(e) })
       layer.append(el)
-      const w = el.offsetWidth, h = el.offsetHeight, top = innerHeight * 0.24, x = rand(12, Math.max(14, innerWidth - w - 12)), y = rand(top, Math.max(top + 4, innerHeight - h - 76))
+      const w = el.offsetWidth, h = el.offsetHeight, top = innerHeight * 0.24, x = rand(12, Math.max(14, innerWidth - w - 12)), y = rand(top, Math.max(top + 4, innerHeight - h - foot()))
       const gift = from ?? r.gifts[k % r.gifts.length], p = ctx.stage.project(gift.root.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, 0.9, 0)))
       gsap.killTweensOf(gift.lid.rotation)
       gsap.timeline().to(gift.lid.rotation, { x: -1.5, duration: 0.12 }).to(gift.lid.rotation, { x: 0, duration: 0.5, delay: 0.25, ease: 'bounce.out' })
@@ -66,7 +66,7 @@ export default {
       open.push(el)
       let ran = k % 2 === 0
       const x$ = el.querySelector('.x')
-      const flee = () => { if (!ran || over) return; ran = false; gsap.to(el, { x: rand(12, Math.max(14, innerWidth - w - 12)), y: rand(top, Math.max(top + 4, innerHeight - h - 76)), duration: 0.25, ease: 'power3.out' }); sound.hop() }
+      const flee = () => { if (!ran || over) return; ran = false; gsap.to(el, { x: rand(12, Math.max(14, innerWidth - w - 12)), y: rand(top, Math.max(top + 4, innerHeight - h - foot())), duration: 0.25, ease: 'power3.out' }); sound.hop() }
       x$.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && flee())
       const shut = () => {
         if (el.dead || over) return

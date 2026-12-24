@@ -12,7 +12,7 @@ const at = (v) => X0 + (X1 - X0) * (v / 100)
 export default {
   color: '#a5cfe8', ink: '#0f3350', hole: { x: 0, z: 2.8, r: 1.1 }, cake: ['#ffffff', '#6aa5c9', '#eaf6ff', '#6aa5c9', '#d9921a'],
   light: { key: 3.1, env: 0.55, fill: 0.7, rim: 1, exposure: 1.02, bloom: 0.1 },
-  view: { pw: 6.9, px0: -0.45, y: 2.35, w: 5.9, h: 6.6, pitch: 0.1 },
+  view: { pw: 7.5, px0: -0.45, y: 2.35, w: 5.9, h: 6.6, pitch: 0.1 },
   land: [0.2, 2.5],
   build(r) {
     const g = r.shell.group, white = mat('#f7fbff', 0.85, { sheen: 0.6 })

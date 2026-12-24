@@ -26,7 +26,7 @@ h1{font:400 clamp(30px,4vw,66px)/1.04 var(--show);letter-spacing:-.012em;text-wr
 #sub{position:relative;z-index:1;font-size:clamp(18px,2vw,32px);line-height:1.25;font-weight:700;margin-top:-3px;padding:.38em .85em .42em;max-width:32em;text-align:center;text-wrap:balance;color:#fff;background:#1c5a37;border:3px solid var(--night);border-radius:12px;box-shadow:0 4px 0 rgba(29,21,18,.85);transform-origin:50% 0}
 #sub.do{background:#c01526}
 #sub:empty{display:none}
-#stamp{position:absolute;right:-122px;bottom:6px;z-index:3;rotate:-11deg;font:400 clamp(24px,2.7vw,42px)/1 var(--show);text-transform:uppercase;letter-spacing:.03em;color:#c01526;background:#fff6e6;border:5px solid #c01526;border-radius:10px;padding:.2em .4em .24em;box-shadow:0 0 0 3px #fff6e6,0 5px 0 rgba(29,21,18,.5)}
+#stamp{position:absolute;left:calc(100% - 6px);top:26%;z-index:3;rotate:-11deg;white-space:nowrap;font:400 clamp(24px,2.7vw,42px)/1 var(--show);text-transform:uppercase;letter-spacing:.03em;color:#c01526;background:#fff6e6;border:5px solid #c01526;border-radius:10px;padding:.2em .4em .24em;box-shadow:0 0 0 3px #fff6e6,0 5px 0 rgba(29,21,18,.5)}
 #stamp[hidden]{display:none}
 #room.bump{animation:bump .4s}
 @keyframes bump{30%{color:#d21f2f;scale:1.1}}
@@ -115,9 +115,8 @@ body.ended #hud{opacity:0}
   #copy{--drop:max(3.4svh,calc(env(safe-area-inset-top) + 12px))}
   h1{font-size:clamp(28px,8.6vw,42px)}
   #board{padding:7px;border-radius:18px}
-  #sub{font-size:18px}#stamp{right:-6px;bottom:-15px;font-size:20px;border-width:4px}
+  #sub{font-size:18px}
   #cue{bottom:max(100px,calc(env(safe-area-inset-bottom) + 92px));min-height:56px}
-  #skip{min-height:52px}
   #end{padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom))}
   .pop{width:min(270px,76vw)}
   body.ended #copy{display:none}
@@ -128,12 +127,33 @@ body.ended #hud{opacity:0}
   #actions{order:1;align-self:stretch;width:auto;padding:16px}
   #send{margin:14px 0 2px}
 }
+/* Upright screens have no room beside the sign, so the stamp hangs under it and never covers a word. */
+@media (max-width:1000px) and (orientation:portrait){
+  #stamp{position:relative;left:auto;top:auto;margin-top:8px;rotate:-5deg;font-size:26px;border-width:4px}
+}
+/* Phones held upright: the meter and the sound button share the bottom row, and Skip sits above them. */
+@media (max-width:600px) and (orientation:portrait){
+  #hud{gap:10px;padding-inline:12px}
+  #rage{min-width:0;width:min(240px,calc(100vw - 86px));font-size:15px}
+  #rage span,#room{white-space:nowrap}
+  .cane{width:100%}
+  #hud #skip{position:absolute;right:0;bottom:calc(100% + 20px);min-height:48px;padding:0 16px;background:var(--paper);border-radius:12px}
+  #skip.loose{font-size:18px}
+}
 @media (max-height:560px) and (min-width:761px){h1{font-size:28px}#sub{font-size:16px}}
 @media (prefers-reduced-motion:reduce){#cue svg,.tap{animation-duration:.01s;animation-iteration-count:1}}
 @media (max-width:760px) and (min-aspect-ratio:52/100) and (orientation:portrait){h1{font-size:clamp(26px,7.8vw,40px)}#sub{font-size:16px}}
 @media (max-height:480px) and (orientation:landscape){
   #copy{--drop:12px}h1{font-size:21px}#board{padding:5px}#snow{top:-10px;height:13px}#sub{font-size:14px;padding:3px 10px}
-  #hud{padding-bottom:max(10px,env(safe-area-inset-bottom));padding-inline:max(16px,env(safe-area-inset-left))}
+  /* Held sideways, the bottom of the screen belongs to the game, so the bar moves up beside the sign. */
+  #hud{inset:0 0 auto;align-items:flex-start;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));font-size:14px}
+  #rage{min-width:0;width:126px;padding:6px 10px 8px}
+  #rage span,#room{white-space:nowrap}
+  .cane{width:100%;height:12px;margin-top:3px}
+  #room{float:none;display:block;transform-origin:0 50%}
+  #sound{width:46px;height:46px}
+  #hud #skip{position:absolute;right:0;top:calc(100% + 8px);bottom:auto;background:var(--paper);border-radius:12px}
+  #stamp{font-size:20px;border-width:3px;left:calc(100% - 2px);top:34%}
   #cue{bottom:12px;min-height:48px}
   #end{padding:12px max(16px,env(safe-area-inset-left));gap:16px}
   body.ended #copy{display:none}

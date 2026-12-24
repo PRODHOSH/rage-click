@@ -16,7 +16,7 @@ export default {
   color: '#1e2f73', ink: '#eef3ff', hole: { x: 0, z: 2.7, r: 1.1 }, cake: ['#ffffff', '#2d4397', '#a5cfe8', '#2d4397', '#a30f1d'],
   light: { key: 2.5, env: 0.42, fill: 0.7, rim: 1.1, exposure: 1.05, bloom: 0.26 },
   view: { pw: 5.7, y: 2.5, w: 5.4, h: 6.1, pitch: 0.08 },
-  land: tall ? [-1.3, 3.5] : [-3.85, 0.3],
+  land: tall ? [-1.3, 4.5] : [-3.85, 0.3],
   build(r) {
     const g = r.shell.group, red = mat('#b3121f', 0.35, { clearcoat: 0.8 }), gold = mat('#e7b549', 0.25, { metalness: 1 }), steel = mat('#dfe6f2', 0.18, { metalness: 1 }), deep = mat('#16245c', 0.8)
     const add = (o, x, y, z) => { o.position.set(x, y, z); g.add(o); return o }

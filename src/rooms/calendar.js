@@ -86,22 +86,24 @@ export default {
       if (frozen) return
       time += dt; tears += dt
       if (away) { // nobody answered, so the year runs backwards
-        d = Math.max(0, d - 34 * dt); const i = Math.floor(d); if (i !== shown) { const f = tears > 0.08; if (f) { tears = 0; sound.tick(i / YEAR) } show(i, f) }
+        d = Math.max(120, d - 34 * dt); const i = Math.floor(d); if (i !== shown) { const f = tears > 0.08; if (f) { tears = 0; sound.tick(i / YEAR) } show(i, f) }
         return
       }
       if (!asked && d > 236) {
         asked = away = true; v = 0; tricked(0.15); st.shake(0.3); const s = st.project(r.next.getWorldPosition(new THREE.Vector3()))
-        say('Are you still there?', 'It goes back to January until you answer.')
-        nag({ title: 'Are you still there?', body: 'You have only clicked 40 times. Are you a real person?', buttons: ['Yes', 'Still yes'], x: s.x, y: s.y, dodge: 3 }).then(() => { away = false; d = Math.floor(d) + 0.001; if (!frozen) say('Welcome back', 'Set it to 25 December.') })
+        say('Are you still there?', 'The year runs backwards until you answer.')
+        nag({ title: 'Are you still there?', body: 'You have only clicked 40 times. Are you a real person?', buttons: ['Yes', 'Still yes'], x: s.x, y: s.y, dodge: 1 }).then(() => { away = false; d = Math.floor(d) + 0.001; if (!frozen) say('Welcome back', 'Set it to 25 December.') })
       }
       // The first time, the brakes fail: every day is slow enough to read, and none of them will stop.
       if (!slip && !years && d > 347 && v > 14) { slip = 1; say('Slow down', 'Christmas is right there.'); sound.whoosh() }
       if (slip === 1 && d > XMAS + 1) { slip = 2; say('That was Christmas', 'It does not stop.'); sound.error(); st.shake(0.25) }
+      // Nobody is kept here for long: after a while the year hurries along by itself.
+      if (time > 10 && (!slip || years) && d < 325) v = Math.max(v, years ? 95 : 60)
       if (v > 0 && slip && !years) { d += (slip === 1 ? 6 : 4.2) * dt; r.cal.rotation.z = Math.sin(st.time * 40) * 0.008 }
       else if (v > 0) {
         v *= Math.exp(-1.1 * dt)
-        // Mercy: after missing it twice, December turns sticky.
-        if ((years > 1 || time > 40) && d > 325 && d < XMAS + 1) v = Math.min(v, Math.max(0.9, (XMAS + 0.4 - d) * 1.7))
+        // Mercy: once Christmas has been missed, December turns sticky.
+        if (years && d > 325 && d < XMAS + 1) v = Math.min(v, Math.max(0.9, (XMAS + 0.4 - d) * 1.7))
         d += v * dt
         if (v < 0.55) { v = 0; d = Math.floor(d) + 0.001 }
         r.cal.rotation.z = Math.sin(st.time * 40) * Math.min(0.02, v * 0.0004)
@@ -114,7 +116,7 @@ export default {
       r.speed = v
       const i = Math.floor(d)
       if (i !== shown) { const fling = tears > (slip && !years ? 0.4 : 0.045); if (fling) { tears = 0; sound.tick(i / YEAR) } show(i, fling) }
-      if (time > 75 && i >= XMAS && i < XMAS + 5) { v = 0; d = XMAS + 0.001; show(XMAS); frozen = true; return void kevin() } // nobody is kept here for ever
+      if (time > 26 && i >= XMAS && i < XMAS + 5) { v = 0; d = XMAS + 0.001; show(XMAS); frozen = true; return void kevin() } // nobody is kept here for ever
       still = v ? 0 : still + dt
       if (still > 0.75 && i === XMAS) { frozen = true; kevin() }
       else if (still > 0.9 && i > XMAS && told !== i) { told = i; tricked(); say(i === XMAS + 1 ? 'One day late' : `${i - XMAS} days late`, `Next Christmas is in ${YEAR - (i - XMAS)} days.`); sound.error() }
@@ -123,7 +125,7 @@ export default {
       r.next.press(); sound.click()
       if (frozen || away) return
       ctx.point(null)
-      if (v < 0.6) { d = Math.floor(d) + 1.001; v = 0.95 } else v = Math.min(78, v + 1.1 + v * (years ? 0.55 : 0.34))
+      if (v < 0.6) { d = Math.floor(d) + 1.001; v = 0.95 } else v = Math.min(95, v + 1.6 + v * (years ? 0.7 : 0.45))
       if (years && d < XMAS && d > 330 && v > 25) say('Slow down', 'Christmas is right there.')
       gsap.fromTo(r.cal.rotation, { x: -0.11 }, { x: -0.07, duration: 0.3 })
     }

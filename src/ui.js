@@ -99,7 +99,7 @@ export function fail(head, text = '') {
 /* Skip never skips. It runs, it counts, it loads, and it makes things longer. */
 let skipTimer, skips = 0
 export function armSkip(sec, on) {
-  const b = $('#skip'), at = (x, y) => (b.style.translate = x || y ? `${-innerWidth * x}px ${-innerHeight * y}px` : '')
+  const b = $('#skip'), low = matchMedia('(max-height:480px) and (orientation:landscape)').matches, at = (x, y) => (b.style.translate = x || y ? `${-innerWidth * x}px ${innerHeight * (low ? y : -y)}px` : '')
   clearTimeout(skipTimer); clearInterval(skipTimer)
   b.hidden = true; b.onclick = null; b.textContent = 'Skip this'; b.classList.remove('loose'); at(0, 0)
   if (!on) return
@@ -155,6 +155,8 @@ export function startHand(stage, center) {
     el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${(1 - press * 0.1).toFixed(3)})`
   })
 }
+// Space to keep clear at the bottom, so pop-ups never slide under the bar.
+export const foot = () => (innerWidth < 600 && innerHeight > innerWidth ? 148 : innerHeight < 480 ? 12 : 76)
 // One pop-up, dropped exactly where you were about to click. It dodges first, and nothing continues until it is answered.
 export function nag({ title, body, buttons, x, y, dodge = 1 }) {
   return new Promise((res) => {
@@ -164,7 +166,7 @@ export function nag({ title, body, buttons, x, y, dodge = 1 }) {
     q('b').textContent = title; q('p').textContent = body
     for (const t of buttons) { const e = document.createElement('button'); e.textContent = t; q('footer').append(e) }
     $('#popups').append(el)
-    const w = el.offsetWidth, h = el.offsetHeight, cx = (v) => Math.max(10, Math.min(innerWidth - w - 10, v)), cy = (v) => Math.max(innerHeight * 0.24, Math.min(innerHeight - h - 74, v))
+    const w = el.offsetWidth, h = el.offsetHeight, cx = (v) => Math.max(10, Math.min(innerWidth - w - 10, v)), cy = (v) => Math.max(innerHeight * 0.24, Math.min(innerHeight - h - foot(), v))
     let px = cx(x - w / 2), py = cy(y - h * 0.62), left = dodge, gone = false
     gsap.fromTo(el, { x: px, y: py, scale: 0.3, rotation: -8 }, { scale: 1, rotation: 0, duration: 0.35, ease: 'back.out(2)' })
     sound.pop(); sound.error()
